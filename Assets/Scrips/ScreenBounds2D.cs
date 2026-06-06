@@ -1,0 +1,20 @@
+using UnityEngine;
+
+public class ScreenBounds2D : MonoBehaviour
+{
+    public Transform player;
+
+
+    void LateUpdate()
+    {
+        Vector2 min = Camera.main.ViewportToWorldPoint(new Vector2(0, 0));
+        Vector2 max = Camera.main.ViewportToWorldPoint(new Vector2(1, 1));
+
+        Vector3 pos = player.position;
+
+        pos.x = Mathf.Clamp(pos.x, min.x, max.x);
+        pos.y = Mathf.Clamp(pos.y, min.y, max.y);
+
+        player.position = pos;
+    }
+}
