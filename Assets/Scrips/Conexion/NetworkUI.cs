@@ -9,16 +9,14 @@ public class NetworkUI : MonoBehaviour
 
     public void Host()
     {
-        Debug.Log("Iniciando Host");
+        // inicia el servidor y cliente local
         manager.StartHost();
     }
 
     public void Join()
     {
-        Debug.Log("Intentando conectar a: " + ipInput.text);
-
+        // usa la ip escrita para conectarse
         manager.networkAddress = ipInput.text;
         manager.StartClient();
     }
-
 }

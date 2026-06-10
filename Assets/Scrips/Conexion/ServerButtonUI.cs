@@ -10,9 +10,12 @@ public class ServerButtonUI : MonoBehaviour
 
     public void Setup(string ip, System.Action<string> onClickConnect)
     {
+        // guarda la ip del server
         ipAddress = ip;
+
         ipText.text = ip;
 
+        // asigna la accion al boton
         GetComponent<Button>().onClick.AddListener(() =>
         {
             onClickConnect?.Invoke(ipAddress);

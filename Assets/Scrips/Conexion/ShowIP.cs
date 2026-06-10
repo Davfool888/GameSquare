@@ -11,6 +11,7 @@ public class ShowIP : MonoBehaviour
     {
         string localIP = "No encontrada";
 
+        // busca la ip local del dispositivo
         foreach (IPAddress ip in Dns.GetHostAddresses(Dns.GetHostName()))
         {
             if (ip.AddressFamily == AddressFamily.InterNetwork)
@@ -20,6 +21,7 @@ public class ShowIP : MonoBehaviour
             }
         }
 
+        // muestra la ip en pantalla
         ipText.text = "IP: " + localIP;
     }
 }

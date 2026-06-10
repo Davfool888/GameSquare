@@ -17,5 +17,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MultiplayerScene.unity
     guid: 6fa020e56f249604b96c6d421415dc40
+  - enabled: 1
+    path: Assets/Scenes/LobbyScene.unity
+    guid: 3675f764a0af22f478c438710b453c45
+  - enabled: 1
+    path: Assets/Scenes/GameScene.unity
+    guid: 85d06f721b91c314b917dc4247841124
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

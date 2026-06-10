@@ -8,6 +8,7 @@ public class NetworkStatusUI : MonoBehaviour
 
     void Update()
     {
+        // estado de la conexion en pantalla
         if (NetworkServer.active && NetworkClient.isConnected)
         {
             statusText.text = "Host iniciado";

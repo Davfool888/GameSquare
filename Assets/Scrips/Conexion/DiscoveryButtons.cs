@@ -21,9 +21,13 @@ public class DiscoveryButtons : MonoBehaviour
 
     void Start()
     {
+        // escucha servidores encontrados en red local
         networkDiscovery.OnServerFound.AddListener(OnServerFound);
     }
 
+    // =========================
+    // HOST
+    // =========================
     public void ToggleHost()
     {
         Debug.Log("TOGGLE HOST PRESSED");
@@ -39,9 +43,17 @@ public class DiscoveryButtons : MonoBehaviour
         Debug.Log("START HOST");
 
         isHosting = true;
+
+        // cambia texto del boton host
         hostButton.GetComponentInChildren<TMP_Text>().text = "Salir de Host";
 
+        // inicia el servidor y cliente
         networkManager.StartHost();
+
+        // manda a todos al lobby
+        networkManager.ServerChangeScene("LobbyScene");
+
+        // anuncia el server en la red local
         networkDiscovery.AdvertiseServer();
     }
 
@@ -50,25 +62,24 @@ public class DiscoveryButtons : MonoBehaviour
         Debug.Log("STOP HOST");
 
         isHosting = false;
+
+        // vuelve el boton a estado normal
         hostButton.GetComponentInChildren<TMP_Text>().text = "Host";
 
-        networkDiscovery.StopDiscovery();  
-        
+        networkDiscovery.StopDiscovery();
 
         networkManager.StopHost();
     }
 
-  
+    // =========================
+    // JOIN
+    // =========================
     public void ToggleJoin()
     {
         if (!isSearching)
-        {
             StartSearch();
-        }
         else
-        {
             StopSearch();
-        }
     }
 
     void StartSearch()
@@ -76,6 +87,8 @@ public class DiscoveryButtons : MonoBehaviour
         Debug.Log("START SEARCH");
 
         isSearching = true;
+
+        // cambia texto del boton join
         joinButton.GetComponentInChildren<TMP_Text>().text = "Salir de búsqueda";
 
         ClearServerList();
@@ -87,13 +100,17 @@ public class DiscoveryButtons : MonoBehaviour
         Debug.Log("STOP SEARCH");
 
         isSearching = false;
+
+        // vuelve texto del boton join
         joinButton.GetComponentInChildren<TMP_Text>().text = "Join";
 
         networkDiscovery.StopDiscovery();
         ClearServerList();
     }
 
-  
+    // =========================
+    // SERVERS FOUND
+    // =========================
     void OnServerFound(ServerResponse info)
     {
         if (!isSearching) return;
@@ -102,7 +119,7 @@ public class DiscoveryButtons : MonoBehaviour
 
         GameObject btn = Instantiate(serverButtonPrefab, serverListContent);
 
-        btn.GetComponentInChildren<TMP_Text>().text = info.uri.ToString();
+        btn.GetComponentInChildren<TMP_Text>().text = info.uri.Host;
 
         btn.GetComponent<Button>().onClick.AddListener(() =>
         {
@@ -110,14 +127,21 @@ public class DiscoveryButtons : MonoBehaviour
         });
     }
 
+    // =========================
+    // CONNECT
+    // =========================
     void Connect(ServerResponse info)
     {
         Debug.Log("Connecting to: " + info.uri);
 
         networkManager.networkAddress = info.uri.Host;
+
         networkManager.StartClient();
     }
 
+    // =========================
+    // CLEAN UI
+    // =========================
     void ClearServerList()
     {
         foreach (Transform child in serverListContent)
